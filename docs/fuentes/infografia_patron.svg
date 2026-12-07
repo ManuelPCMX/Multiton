@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2342" viewBox="0 0 1080 2342">
+  <!-- Infografía: definición conceptual del patrón Multiton -->
+  <defs>
+    <linearGradient id="fondoCabecera" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338CA"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+    <linearGradient id="fondoVisual" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E0E7FF"/></linearGradient>
+    <filter id="sombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#312E81" flood-opacity=".15"/></filter>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .titulo{font-weight:800;fill:#fff;letter-spacing:1px}
+      .alias{font-size:32px;fill:#fff;opacity:.95}
+      .chip{font-size:16px;font-weight:600;fill:#fff}
+      .seccion{font-size:24px;font-weight:800;fill:#312E81;letter-spacing:1px}
+      .def{font-size:23px;fill:#1f2937}
+      .defb{font-size:23px;fill:#4338CA;font-weight:800}
+      .ana{font-size:19px;fill:#312E81;font-style:italic}
+      .cap{font-size:17px;fill:#374151;text-anchor:middle}
+      .capb{font-size:18px;font-weight:700;text-anchor:middle}
+      .paso{font-size:16.5px;font-weight:700;fill:#1f2937;text-anchor:middle}
+      .uso{font-size:16px;fill:#1f2937}
+      .lista{font-size:17.5px;fill:#1f2937}
+      .code{font-family:Consolas,'Courier New',monospace;font-size:16px}
+      .et{font-size:14px;font-weight:700}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:13px}
+      .pie{font-size:15px;fill:#6B7280;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1080" height="2342" fill="#F7F7FF"/>
+  <!-- CABECERA -->
+  <rect width="1080" height="300" fill="url(#fondoCabecera)"/>
+  <circle cx="1000" cy="40" r="120" fill="#fff" opacity=".08"/><circle cx="900" cy="290" r="80" fill="#fff" opacity=".08"/>
+  <polygon points="60.0,36.0 62.7,43.3 70.0,46.0 62.7,48.7 60.0,56.0 57.3,48.7 50.0,46.0 57.3,43.3" fill="#fff" opacity="0.45"/><polygon points="270.0,260.0 272.1,265.9 278.0,268.0 272.1,270.1 270.0,276.0 267.9,270.1 262.0,268.0 267.9,265.9" fill="#fff" opacity="0.4"/><polygon points="1030.0,256.0 1033.2,264.8 1042.0,268.0 1033.2,271.2 1030.0,280.0 1026.8,271.2 1018.0,268.0 1026.8,264.8" fill="#fff" opacity="0.5"/><polygon points="980.0,229.0 981.9,234.1 987.0,236.0 981.9,237.9 980.0,243.0 978.1,237.9 973.0,236.0 978.1,234.1" fill="#fff" opacity="0.4"/>
+  <circle cx="170" cy="150" r="104" fill="#fff" opacity=".2"/><circle cx="170" cy="150" r="86" fill="#fff"/>
+  <text x="170" y="184.56" font-size="96" text-anchor="middle">🌀</text>
+  <text x="300" y="130" class="titulo" style="font-size:58px;">MULTITON</text>
+  <text x="300" y="186" class="alias">Instancia por clave</text>
+  <rect x="302" y="214" width="218.8" height="38" rx="19" fill="#fff" fill-opacity=".22"/><text x="320" y="239" class="chip">🔑 Patrón creacional</text>
+  <rect x="534.8" y="214" width="237.2" height="38" rx="19" fill="#fff" fill-opacity=".22"/><text x="552.8" y="239" class="chip">👥 Primo del Singleton</text>
+  <circle cx="1014" cy="56" r="28" fill="#fff" opacity=".2"/><text x="1014" y="68.24" font-size="34" text-anchor="middle">🏰</text>
+  <circle cx="948" cy="56" r="28" fill="#fff" opacity=".2"/><text x="948" y="68.24" font-size="34" text-anchor="middle">🗝️</text>
+  <circle cx="882" cy="56" r="28" fill="#fff" opacity=".2"/><text x="882" y="68.24" font-size="34" text-anchor="middle">🔑</text>
+  <!-- ¿QUÉ ES? -->
+  <g filter="url(#sombra)"><rect x="40" y="330" width="1000" height="170" rx="24" fill="#fff"/></g>
+  <circle cx="125" cy="415" r="52" fill="#E0E7FF"/><text x="125" y="434.44" font-size="54" text-anchor="middle">💡</text>
+  <text x="205" y="382" class="seccion">¿QUÉ ES?</text>
+  <text x="205" y="424" class="def">Un <tspan class="defb">registro</tspan> guarda <tspan class="defb">una instancia por cada clave</tspan>: la misma clave</text>
+  <text x="205" y="458" class="def">devuelve <tspan class="defb">el mismo objeto</tspan> y claves distintas, <tspan class="defb">objetos distintos</tspan>.</text>
+  <!-- ANALOGÍA -->
+  <rect x="40" y="522" width="1000" height="84" rx="20" fill="#E0E7FF"/>
+  <text x="92" y="579.84" font-size="44" text-anchor="middle">🏨</text><text x="140" y="560" class="ana">Como las llaves de un hotel: cada habitación tiene una sola llave.</text><text x="140" y="586" class="ana">Si pides la 101, siempre te dan la misma; la 102 es otra llave.</text>
+  <!-- PROBLEMA vs SOLUCIÓN -->
+  <text x="540" y="664" class="seccion" style="text-anchor:middle;">EL PROBLEMA   ➜   LA SOLUCIÓN</text>
+  <g filter="url(#sombra)"><rect x="40" y="690" width="480" height="250" rx="24" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/><rect x="560" y="690" width="480" height="250" rx="24" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/></g>
+  <text x="280" y="728" class="capb" style="fill:#B91C1C;">❌ Portales duplicados</text>
+  <rect x="80" y="750" width="400" height="114" rx="14" fill="#fff" stroke="#FECACA" stroke-width="2"/>
+  <text x="126" y="823.56" font-size="46" text-anchor="middle">😵</text><text x="310" y="786" class="et" style="fill:#7F1D1D;text-anchor:middle;font-size:15px;">Cada héroe crea su portal</text>
+  <rect x="170" y="800" width="290" height="44" rx="10" fill="#FEE2E2"/><text x="315" y="827" class="mono" style="fill:#7F1D1D;text-anchor:middle;font-size:13px;">new Portal("capital") // ¿otro?</text>
+  <text x="280" y="898" class="cap">Varios portales a la misma ciudad,</text><text x="280" y="921" class="cap">cada uno con su propio contador 😓</text>
+  <circle cx="540" cy="815" r="30" fill="#4338CA"/><text x="540" y="826" style="fill:#fff;text-anchor:middle;font-size:30px;font-weight:700;">➜</text>
+  <text x="800" y="728" class="capb" style="fill:#15803D;">✅ Un portal por ciudad</text>
+  <rect x="580" y="750" width="138.667" height="120" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><text x="649.333" y="803.84" font-size="44" text-anchor="middle">🔑</text><text x="649.333" y="834" class="et" style="fill:#312E81;text-anchor:middle;font-size:14.5px;">misma clave</text><text x="649.333" y="856" class="mono" style="fill:#15803D;text-anchor:middle;font-size:12.5px;">mismo objeto</text>
+  <rect x="730.667" y="750" width="138.667" height="120" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><text x="800" y="803.84" font-size="44" text-anchor="middle">🗝️</text><text x="800" y="834" class="et" style="fill:#312E81;text-anchor:middle;font-size:14.5px;">otra clave</text><text x="800" y="856" class="mono" style="fill:#15803D;text-anchor:middle;font-size:12.5px;">otro objeto</text>
+  <rect x="881.333" y="750" width="138.667" height="120" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><text x="950.667" y="803.84" font-size="44" text-anchor="middle">🔒</text><text x="950.667" y="834" class="et" style="fill:#312E81;text-anchor:middle;font-size:14.5px;">constructor</text><text x="950.667" y="856" class="mono" style="fill:#15803D;text-anchor:middle;font-size:12.5px;">privado</text>
+  <text x="800" y="912" class="cap">Todos comparten el portal de su ciudad 😄</text>
+  <!-- ASÍ SE VE (ilustración propia del patrón) -->
+  <text x="540" y="1000" class="seccion" style="text-anchor:middle;">ASÍ SE VE: UNA INSTANCIA POR CADA CLAVE</text>
+  <g filter="url(#sombra)"><rect x="40" y="1024" width="1000" height="260" rx="24" fill="url(#fondoVisual)" stroke="#A5B4FC" stroke-width="2"/></g>
+  <g transform="translate(40 1024)"><text x="40" y="60.8" font-size="30" text-anchor="middle">🧝</text><text x="64" y="55" class="et" style="fill:#312E81;font-size:14px;font-weight:700;">Kael</text><rect x="122" y="36" width="112" height="28" rx="14" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="2"/><text x="178" y="54.68" class="mono" style="fill:#312E81;text-anchor:middle;font-size:13px;font-weight:700;">"capital"</text><path d="M240 50 L316 80" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 80 L306.1 81.1 L309.5 72.4 Z" fill="#4338CA" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/><text x="40" y="115.8" font-size="30" text-anchor="middle">🧙</text><text x="64" y="110" class="et" style="fill:#312E81;font-size:14px;font-weight:700;">Lyra</text><rect x="122" y="91" width="112" height="28" rx="14" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="2"/><text x="178" y="109.68" class="mono" style="fill:#312E81;text-anchor:middle;font-size:13px;font-weight:700;">"capital"</text><path d="M240 105 L316 80" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 80 L309.1 87.2 L306.1 78.3 Z" fill="#4338CA" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/><text x="40" y="170.8" font-size="30" text-anchor="middle">🧝‍♀️</text><text x="64" y="165" class="et" style="fill:#312E81;font-size:14px;font-weight:700;">Thalia</text><rect x="122" y="146" width="112" height="28" rx="14" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="2"/><text x="178" y="164.68" class="mono" style="fill:#312E81;text-anchor:middle;font-size:13px;font-weight:700;">"puerto"</text><path d="M240 160 L316 150" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 150 L307.9 155.8 L306.6 146.5 Z" fill="#4338CA" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/><rect x="322" y="12" width="252" height="192" rx="16" fill="#fff" stroke="#4338CA" stroke-width="2.5"/><rect x="334" y="22" width="228" height="26" rx="13" fill="#4338CA"/><text x="448" y="39.5" class="et" style="fill:#fff;text-anchor:middle;font-size:12.5px;font-weight:700;">REGISTRO · clave → instancia</text><rect x="336" y="56" width="224" height="48" rx="10" fill="#F7F7FF" stroke="#A5B4FC" stroke-width="2"/><text x="360" y="87.92" font-size="22" text-anchor="middle">🔑</text><text x="382" y="85" class="mono" style="fill:#312E81;font-size:14px;font-weight:700;">"capital"</text><text x="520" y="85" style="fill:#4338CA;text-anchor:middle;font-size:18px;font-weight:700;">➜</text><path d="M566 80 L638 80" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M638 80 L629.2 84.7 L629.2 75.3 Z" fill="#4338CA" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/><rect x="336" y="126" width="224" height="48" rx="10" fill="#F7F7FF" stroke="#A5B4FC" stroke-width="2"/><text x="360" y="157.92" font-size="22" text-anchor="middle">🔑</text><text x="382" y="155" class="mono" style="fill:#312E81;font-size:14px;font-weight:700;">"puerto"</text><text x="520" y="155" style="fill:#4338CA;text-anchor:middle;font-size:18px;font-weight:700;">➜</text><path d="M566 150 L638 150" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M638 150 L629.2 154.7 L629.2 145.3 Z" fill="#4338CA" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(690 70) scale(0.66)"><ellipse cx="0" cy="44" rx="34" ry="6" fill="#000" opacity=".12"/><path d="M-36 44 V-8 A36 36 0 0 1 36 -8 V44 H24 V-8 A24 24 0 0 0 -24 -8 V44 Z" fill="#9CA3AF" stroke="#4B5563" stroke-width="2"/><path d="M-24 44 V-8 A24 24 0 0 1 24 -8 V44 Z" fill="#4338CA"/><ellipse cx="0" cy="10" rx="17" ry="25" fill="#A5B4FC" opacity=".9"/><ellipse cx="0" cy="10" rx="9" ry="15" fill="#fff" opacity=".75"/><circle cx="-30" cy="-22" r="2.5" fill="#FDE68A"/><circle cx="31" cy="-14" r="2" fill="#FDE68A"/><circle cx="0" cy="-40" r="2.5" fill="#FDE68A"/></g><g transform="translate(690 142) scale(0.66)"><ellipse cx="0" cy="44" rx="34" ry="6" fill="#000" opacity=".12"/><path d="M-36 44 V-8 A36 36 0 0 1 36 -8 V44 H24 V-8 A24 24 0 0 0 -24 -8 V44 Z" fill="#9CA3AF" stroke="#4B5563" stroke-width="2"/><path d="M-24 44 V-8 A24 24 0 0 1 24 -8 V44 Z" fill="#A21CAF"/><ellipse cx="0" cy="10" rx="17" ry="25" fill="#F0ABFC" opacity=".9"/><ellipse cx="0" cy="10" rx="9" ry="15" fill="#fff" opacity=".75"/><circle cx="-30" cy="-22" r="2.5" fill="#FDE68A"/><circle cx="31" cy="-14" r="2" fill="#FDE68A"/><circle cx="0" cy="-40" r="2.5" fill="#FDE68A"/></g><text x="748" y="68" class="et" style="fill:#312E81;font-size:16px;font-weight:700;">Portal a capital</text><text x="748" y="90" class="et" style="fill:#374151;font-size:13px;font-weight:600;">LA MISMA instancia para Kael y Lyra</text><text x="748" y="140" class="et" style="fill:#86198F;font-size:16px;font-weight:700;">Portal a puerto</text><text x="748" y="162" class="et" style="fill:#374151;font-size:13px;font-weight:600;">OTRA instancia: es otra clave</text><rect x="30" y="216" width="262" height="32" rx="16" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="2"/><text x="161" y="236.5" class="mono" style="fill:#B91C1C;text-anchor:middle;font-size:12.5px;font-weight:700;">obtenerInstancia("atlantida")</text><path d="M300 232 L338 232" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M338 232 L329.2 236.7 L329.2 227.3 Z" fill="#DC2626" stroke="#DC2626" stroke-width="1.5" stroke-linejoin="round"/><text x="360" y="239.92" font-size="22" text-anchor="middle">⛔</text><rect x="382" y="216" width="236" height="32" rx="16" fill="#DC2626"/><text x="500" y="236.68" class="mono" style="fill:#fff;text-anchor:middle;font-size:13px;font-weight:700;">NoSuchElementException</text><text x="634" y="237" class="et" style="fill:#B91C1C;font-size:13px;font-weight:700;">clave inexistente: no se crea ningún portal</text></g>
+  <!-- ¿CÓMO FUNCIONA? -->
+  <text x="540" y="1344" class="seccion" style="text-anchor:middle;">¿CÓMO FUNCIONA?</text>
+  <circle cx="165" cy="1434" r="60" fill="#E0E7FF" stroke="#4338CA" stroke-width="4"/><text x="165" y="1452.72" font-size="52" text-anchor="middle">🔑</text>
+  <circle cx="210" cy="1384" r="17" fill="#4338CA"/><text x="210" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">1</text>
+  <text x="285" y="1446" style="fill:#A5B4FC;text-anchor:middle;font-size:34px;">➜</text>
+  <text x="165" y="1524" class="paso">El cliente pide una</text><text x="165" y="1546" class="paso">instancia por su clave</text>
+  <circle cx="405" cy="1434" r="60" fill="#E0E7FF" stroke="#4338CA" stroke-width="4"/><text x="405" y="1452.72" font-size="52" text-anchor="middle">🔍</text>
+  <circle cx="450" cy="1384" r="17" fill="#4338CA"/><text x="450" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">2</text>
+  <text x="525" y="1446" style="fill:#A5B4FC;text-anchor:middle;font-size:34px;">➜</text>
+  <text x="405" y="1524" class="paso">La clase busca la</text><text x="405" y="1546" class="paso">clave en su registro</text>
+  <circle cx="645" cy="1434" r="60" fill="#E0E7FF" stroke="#4338CA" stroke-width="4"/><text x="645" y="1452.72" font-size="52" text-anchor="middle">✨</text>
+  <circle cx="690" cy="1384" r="17" fill="#4338CA"/><text x="690" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">3</text>
+  <text x="765" y="1446" style="fill:#A5B4FC;text-anchor:middle;font-size:34px;">➜</text>
+  <text x="645" y="1524" class="paso">Si no está, la crea</text><text x="645" y="1546" class="paso">y la guarda</text>
+  <circle cx="885" cy="1434" r="60" fill="#E0E7FF" stroke="#4338CA" stroke-width="4"/><text x="885" y="1452.72" font-size="52" text-anchor="middle">♻️</text>
+  <circle cx="930" cy="1384" r="17" fill="#4338CA"/><text x="930" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">4</text>
+  <text x="885" y="1524" class="paso">Si está, devuelve</text><text x="885" y="1546" class="paso">la misma instancia</text>
+  <!-- ÚSALO CUANDO -->
+  <text x="540" y="1614" class="seccion" style="text-anchor:middle;">ÚSALO CUANDO…</text>
+  <g filter="url(#sombra)"><rect x="40" y="1634" width="320" height="110" rx="20" fill="#fff"/><rect x="380" y="1634" width="320" height="110" rx="20" fill="#fff"/><rect x="720" y="1634" width="320" height="110" rx="20" fill="#fff"/></g>
+  <circle cx="92" cy="1689" r="32" fill="#E0E7FF"/><text x="92" y="1701.96" font-size="36" text-anchor="middle">🏷️</text><text x="140" y="1682" class="uso">Necesitas una instancia</text><text x="140" y="1704" class="uso">por cada clave</text>
+  <circle cx="432" cy="1689" r="32" fill="#E0E7FF"/><text x="432" y="1701.96" font-size="36" text-anchor="middle">🤝</text><text x="480" y="1682" class="uso">El estado se comparte</text><text x="480" y="1704" class="uso">por clave</text>
+  <circle cx="772" cy="1689" r="32" fill="#E0E7FF"/><text x="772" y="1701.96" font-size="36" text-anchor="middle">📋</text><text x="820" y="1682" class="uso">Las claves son pocas</text><text x="820" y="1704" class="uso">y conocidas</text>
+  <!-- VENTAJAS / LIMITACIONES -->
+  <g filter="url(#sombra)"><rect x="40" y="1774" width="490" height="210" rx="24" fill="#fff"/><rect x="550" y="1774" width="490" height="210" rx="24" fill="#fff"/></g>
+  <rect x="40" y="1774" width="490" height="56" rx="24" fill="#DCFCE7"/><rect x="40" y="1804" width="490" height="26" fill="#DCFCE7"/>
+  <rect x="550" y="1774" width="490" height="56" rx="24" fill="#FEE2E2"/><rect x="550" y="1804" width="490" height="26" fill="#FEE2E2"/>
+  <text x="70" y="1811" style="fill:#15803D;font-size:22px;font-weight:800;">👍 VENTAJAS</text><text x="580" y="1811" style="fill:#B91C1C;font-size:22px;font-weight:800;">👎 LIMITACIONES</text>
+  <text x="70" y="1864" class="lista">✅ Una sola instancia por clave</text>
+  <text x="70" y="1896" class="lista">✅ Acceso sencillo: se pide por clave</text>
+  <text x="70" y="1928" class="lista">✅ Se crea solo cuando se pide</text>
+  <text x="70" y="1960" class="lista">✅ Valida las claves en un solo lugar</text>
+  <text x="580" y="1864" class="lista">⚠️ Es estado global, como el Singleton</text>
+  <text x="580" y="1896" class="lista">⚠️ El registro puede crecer sin control</text>
+  <text x="580" y="1928" class="lista">⚠️ Hay que limpiarlo entre pruebas</text>
+  <text x="580" y="1960" class="lista">⚠️ Con hilos necesita un mapa seguro</text>
+  <!-- EN EL RPG -->
+  <text x="540" y="2044" class="seccion" style="text-anchor:middle;">⚔️ EN NUESTRO RPG</text>
+  <g filter="url(#sombra)"><rect x="40" y="2064" width="1000" height="198" rx="20" fill="#1E1B4B"/></g>
+  <circle cx="72" cy="2090" r="7" fill="#F87171"/><circle cx="94" cy="2090" r="7" fill="#FBBF24"/><circle cx="116" cy="2090" r="7" fill="#34D399"/>
+  <text x="984" y="2104.8" font-size="30" text-anchor="middle">🌀</text>
+  <text x="70" y="2136" class="code" xml:space="preserve"><tspan fill="#A5B4FC">Portal </tspan><tspan fill="#E5E7EB">a = Portal.</tspan><tspan fill="#FDE68A">obtenerInstancia</tspan><tspan fill="#E5E7EB">("capital");</tspan></text>
+  <text x="70" y="2170" class="code" xml:space="preserve"><tspan fill="#A5B4FC">Portal </tspan><tspan fill="#E5E7EB">b = Portal.</tspan><tspan fill="#FDE68A">obtenerInstancia</tspan><tspan fill="#E5E7EB">("capital");</tspan><tspan fill="#9CA3AF">   // a == b  ✅ misma clave</tspan></text>
+  <text x="70" y="2204" class="code" xml:space="preserve"><tspan fill="#A5B4FC">Portal </tspan><tspan fill="#E5E7EB">c = Portal.</tspan><tspan fill="#FDE68A">obtenerInstancia</tspan><tspan fill="#E5E7EB">("puerto");</tspan><tspan fill="#9CA3AF">    // a != c  🗝️ otra clave</tspan></text>
+  <text x="70" y="2238" class="code" xml:space="preserve"><tspan fill="#E5E7EB">Portal.</tspan><tspan fill="#FDE68A">obtenerInstancia</tspan><tspan fill="#E5E7EB">("atlantida");</tspan><tspan fill="#9CA3AF">          // ⛔ NoSuchElementException</tspan></text>
+  <text x="540" y="2310" class="pie">⚔️ Reino de Patrones · Patrón Multiton</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1048" viewBox="0 0 1300 1048">
+  <!-- Diagrama de secuencia UML del patrón Multiton: La red de portales -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .pn{font-size:14.5px;font-weight:700;fill:#fff;text-anchor:middle}
+      .pe{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .msg{font-family:Consolas,'Courier New',monospace;font-size:13.5px;fill:#1f2937;text-anchor:middle}
+      .ret{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#6B7280;text-anchor:middle;font-style:italic}
+      .num{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}
+      .nota{font-size:13px;fill:#78350F}
+      .marco{font-size:13px;font-weight:700;fill:#312E81}
+    </style>
+    <marker id="llamada" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#1f2937"/></marker>
+    <marker id="retorno" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#6B7280" stroke-width="2.2"/></marker>
+    <marker id="crear" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#1f2937" stroke-width="2.2"/></marker>
+    <marker id="error" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B91C1C" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="1300" height="1048" fill="#F7F7FF"/>
+  <rect width="1300" height="84" fill="#4338CA"/>
+  <text x="36" y="44" class="h1">🌀 Multiton · Diagrama de secuencia</text>
+  <text x="38" y="70" class="h2">Flujo: primera petición de una clave (se crea), segunda (se reutiliza), otra clave (otra instancia) y clave inexistente</text>
+  <g stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="6 6">
+    <line x1="140" y1="164" x2="140" y2="938"/>
+    <line x1="500" y1="164" x2="500" y2="938"/>
+    <line x1="830" y1="292" x2="830" y2="938"/>
+    <line x1="1130" y1="632" x2="1130" y2="938"/>
+  </g>
+  <rect x="40" y="784" width="680" height="144" rx="4" fill="none" stroke="#4338CA" stroke-width="1.6"/>
+  <path d="M40 784 H242.8 V798 L230.8 810 H40 Z" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="50" y="802" class="marco">alt [clave inexistente]</text>
+  <rect x="30" y="100" width="220" height="64" rx="12" fill="#6B7280" filter="url(#sombra)"/>
+  <text x="140" y="124" class="pe">🧝 cliente (los héroes)</text><text x="140" y="148" class="pn">: DemostracionMultiton</text>
+  <rect x="385" y="100" width="230" height="64" rx="12" fill="#4338CA" filter="url(#sombra)"/>
+  <text x="500" y="124" class="pe">🌀 multiton (registro)</text><text x="500" y="148" class="pn">«clase» Portal</text>
+  <rect x="725" y="244" width="210" height="48" rx="12" fill="#6366F1" filter="url(#sombra)"/>
+  <text x="830" y="263" class="pe">🔑 clave "capital"</text><text x="830" y="282" class="pn">capital : Portal</text>
+  <rect x="1025" y="584" width="210" height="48" rx="12" fill="#A21CAF" filter="url(#sombra)"/>
+  <text x="1130" y="603" class="pe">🔑 clave "puerto"</text><text x="1130" y="622" class="pn">puerto : Portal</text>
+  <rect x="492" y="198" width="16" height="138" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.5"/>
+  <rect x="492" y="396" width="16" height="72" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.5"/>
+  <rect x="492" y="538" width="16" height="138" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.5"/>
+  <rect x="492" y="836" width="16" height="68" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.5"/>
+  <line x1="148" y1="202" x2="490" y2="202" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="190" r="11" fill="#4338CA"/><text x="170" y="194" class="num">1</text>
+  <text x="333" y="192" class="msg">obtenerInstancia("capital")</text>
+  <text x="333" y="219" class="ret" style="font-size:12px;">Kael</text>
+  <line x1="508" y1="268" x2="723" y2="268" stroke="#4338CA" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#crear)"/>
+  <circle cx="530" cy="256" r="11" fill="#4338CA"/><text x="530" y="260" class="num">2</text>
+  <text x="629.5" y="258" class="msg" style="fill:#312E81;font-weight:700;">«create»</text>
+  <text x="629.5" y="285" class="ret" style="font-size:12px;">clave nueva</text>
+  <line x1="492" y1="330" x2="150" y2="330" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="470" cy="318" r="11" fill="#4338CA"/><text x="470" y="322" class="num">3</text>
+  <text x="307" y="320" class="ret">portal de la capital</text>
+  <line x1="148" y1="400" x2="490" y2="400" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="388" r="11" fill="#4338CA"/><text x="170" y="392" class="num">4</text>
+  <text x="333" y="390" class="msg">obtenerInstancia("capital")</text>
+  <text x="333" y="417" class="ret" style="font-size:12px;">Lyra</text>
+  <line x1="492" y1="462" x2="150" y2="462" stroke="#4338CA" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="470" cy="450" r="11" fill="#4338CA"/><text x="470" y="454" class="num">5</text>
+  <text x="307" y="452" class="ret" style="fill:#312E81;font-weight:700;">EL MISMO portal</text>
+  <text x="307" y="479" class="ret" style="font-size:12px;">ya está en el registro: no hay «create»</text>
+  <line x1="148" y1="542" x2="490" y2="542" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="530" r="11" fill="#4338CA"/><text x="170" y="534" class="num">6</text>
+  <text x="333" y="532" class="msg">obtenerInstancia("puerto")</text>
+  <text x="333" y="559" class="ret" style="font-size:12px;">Kael</text>
+  <line x1="508" y1="608" x2="1023" y2="608" stroke="#4338CA" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#crear)"/>
+  <circle cx="530" cy="596" r="11" fill="#4338CA"/><text x="530" y="600" class="num">7</text>
+  <text x="779.5" y="598" class="msg" style="fill:#312E81;font-weight:700;">«create»</text>
+  <text x="779.5" y="625" class="ret" style="font-size:12px;">otra clave: otra instancia</text>
+  <line x1="492" y1="670" x2="150" y2="670" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="470" cy="658" r="11" fill="#4338CA"/><text x="470" y="662" class="num">8</text>
+  <text x="307" y="660" class="ret">portal del puerto</text>
+  <line x1="148" y1="736" x2="820" y2="736" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="724" r="11" fill="#4338CA"/><text x="170" y="728" class="num">9</text>
+  <text x="338" y="726" class="msg">transportar("Kael")</text>
+  <text x="338" y="753" class="ret" style="font-size:12px;">viajeros a la capital: 1</text>
+  <line x1="148" y1="840" x2="490" y2="840" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="828" r="11" fill="#4338CA"/><text x="170" y="832" class="num">10</text>
+  <text x="333" y="830" class="msg">obtenerInstancia("atlantida")</text>
+  <line x1="492" y1="898" x2="150" y2="898" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#error)"/>
+  <circle cx="470" cy="886" r="11" fill="#4338CA"/><text x="470" y="890" class="num">11</text>
+  <text x="307" y="888" class="ret" style="fill:#B91C1C;font-weight:700;">NoSuchElementException</text>
+  <text x="307" y="915" class="ret" style="font-size:12px;fill:#B91C1C;">clave inexistente: no se crea nada</text>
+  <path d="M40 954 H1240 L1256 970 V1018 H40 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="56" y="978" class="nota">🔑 <tspan font-weight="700">Misma clave, mismo objeto</tspan>: Kael y Lyra comparten el portal de la capital. <tspan font-weight="700">Otra clave, otro objeto</tspan>: el puerto tiene el suyo.</text>
+  <text x="56" y="1002" class="nota">🆚 Un <tspan font-weight="700">Singleton</tspan> tendría una sola instancia en total; el <tspan font-weight="700">Multiton</tspan> tiene una por clave, guardada en un registro.</text>
+</svg>

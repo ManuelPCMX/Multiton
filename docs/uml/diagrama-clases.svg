@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+  <!-- Diagrama de clases UML del patrón Multiton (La red de portales) -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .ley{font-size:12px;fill:#fff;opacity:.9;text-anchor:end}
+      .nom{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+      .est{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .m{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#1f2937}
+      .b{font-weight:700}
+      .etq{font-size:12.5px;font-weight:600;fill:#374151}
+      .ct{font-size:16px;font-weight:700;fill:#1f2937}
+      .cx{font-size:13px;fill:#4b5563}
+      .ico{font-size:30px;text-anchor:middle}
+    </style>
+    <marker id="realizacion" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L19,10 L1,19 Z" fill="#fff" stroke="#374151" stroke-width="1.6"/></marker>
+    <marker id="flecha" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#374151" stroke-width="2.2"/></marker>
+    <marker id="flechaCrea" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B45309" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="1400" height="700" fill="#F7F7FF"/>
+  <rect width="1400" height="84" fill="#4338CA"/>
+  <text x="36" y="44" class="h1">🌀 Multiton · Diagrama de clases</text>
+  <text x="38" y="70" class="h2">Caso de uso: la red de portales (una instancia de Portal por cada ciudad, guardada en un registro por clave)</text>
+  <text x="1370" y="34" class="ley">−  privado   +  público   ~  paquete   subrayado = static</text>
+  <text x="1370" y="52" class="ley">┄▷ realización   ┄&gt; dependencia «create»/«usa»</text>
+  <text x="1370" y="70" class="ley">──&gt; asociación (campo)</text>
+  <path d="M320 182 L410 182" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <path d="M930 169.92 L990 169.92 L990 229.76 L930 229.76" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M930 363 L1060 363" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <g transform="translate(30 140)" filter="url(#sombra)">
+    <rect width="290" height="84" rx="10" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H280 a10 10 0 0 1 10 10 V46 Z" fill="#6B7280"/>
+    <text x="145" y="19" class="est">«cliente» · los héroes 🧝</text>
+    <text x="145" y="38" class="nom">DemostracionMultiton</text>
+    <text x="14" y="70" class="m" text-decoration="underline">+ ejecutar(): void</text>
+  </g>
+  <g transform="translate(410 140)" filter="url(#sombra)">
+    <rect width="520" height="374" rx="10" fill="#fff" stroke="#4338CA" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H510 a10 10 0 0 1 10 10 V46 Z" fill="#4338CA"/>
+    <text x="260" y="19" class="est">«multiton» 🌀</text>
+    <text x="260" y="38" class="nom">Portal</text>
+    <text x="14" y="68" class="m b" text-decoration="underline">− REGISTRO: Map&lt;String, Portal&gt;</text>
+    <text x="14" y="88" class="m" text-decoration="underline">− CIUDADES_CONOCIDAS: List&lt;String&gt;</text>
+    <text x="14" y="108" class="m">− ciudad: String</text>
+    <text x="14" y="128" class="m">− viajerosTransportados: AtomicInteger</text>
+    <text x="14" y="148" class="m">− abierto: boolean</text>
+    <line x1="0" y1="160" x2="520" y2="160" stroke="#4338CA" stroke-width="1.5"/>
+    <text x="14" y="184" class="m b">− Portal(ciudad: String)</text>
+    <rect x="6" y="190" width="508" height="22" rx="5" fill="#E0E7FF"/>
+    <text x="14" y="206" class="m b" text-decoration="underline" style="fill:#312E81">+ obtenerInstancia(clave: String): Portal</text>
+    <text x="14" y="228" class="m" text-decoration="underline">+ existeInstancia(clave: String): boolean</text>
+    <text x="14" y="250" class="m" text-decoration="underline">+ clavesActivas(): Set&lt;String&gt;</text>
+    <text x="14" y="272" class="m" text-decoration="underline">+ cerrar(clave: String): boolean</text>
+    <text x="14" y="294" class="m" text-decoration="underline">+ cerrarTodos(): void</text>
+    <text x="14" y="316" class="m">+ transportar(viajero: String): String</text>
+    <text x="14" y="338" class="m">+ obtenerViajerosTransportados(): int</text>
+    <text x="14" y="360" class="m">+ estaAbierto(): boolean</text>
+  </g>
+  <g transform="translate(1060 300)" filter="url(#sombra)">
+    <rect width="310" height="126" rx="10" fill="#fff" stroke="#A21CAF" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H300 a10 10 0 0 1 10 10 V46 Z" fill="#A21CAF"/>
+    <text x="155" y="19" class="est">«objetos en ejecución» 🔑</text>
+    <text x="155" y="38" class="nom">REGISTRO</text>
+    <text x="14" y="68" class="m">"capital" ➜ portal n.º 1</text>
+    <text x="14" y="88" class="m">"puerto"  ➜ portal n.º 2</text>
+    <text x="14" y="108" class="m">"aldea", "fortaleza": sin crear</text>
+  </g>
+  <text x="365" y="174" class="etq" text-anchor="middle">«usa»</text>
+  <text x="1004" y="203.84" class="etq">REGISTRO · 0..1 instancia por clave</text>
+  <text x="995" y="355" class="etq" text-anchor="middle">«contiene»</text>
+  <g transform="translate(30 560)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#E0E7FF"/><text x="44" y="65" class="ico">🔑</text><text x="86" y="46" class="ct">Una instancia por clave</text><text x="86" y="68" class="cx">Misma clave: mismo objeto. Claves</text><text x="86" y="86" class="cx">distintas: objetos distintos.</text></g>
+  <g transform="translate(485 560)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#E0E7FF"/><text x="44" y="65" class="ico">🔒</text><text x="86" y="46" class="ct">Constructor privado</text><text x="86" y="68" class="cx">Solo obtenerInstancia(clave) puede</text><text x="86" y="86" class="cx">crear portales, y lo hace una vez.</text></g>
+  <g transform="translate(940 560)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#E0E7FF"/><text x="44" y="65" class="ico">⛔</text><text x="86" y="46" class="ct">Claves controladas</text><text x="86" y="68" class="cx">Inválida: IllegalArgumentException.</text><text x="86" y="86" class="cx">Inexistente: NoSuchElementException.</text></g>
+</svg>
